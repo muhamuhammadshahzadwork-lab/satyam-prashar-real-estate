@@ -2,242 +2,424 @@
 import React, { useState } from "react";
 import {
   ArrowUpRight,
+  ArrowRight,
   Menu,
   X,
-  MapPin,
-  ArrowRight,
-  CheckCircle2,
-  Home,
-  Building2,
-  Trees,
-  Mail,
-  Phone
+  MoveUpRight,
+  Plus,
+  Minus,
+  MapPin
 } from "lucide-react";
 
 const properties = [
   {
-    type: "Residential",
-    name: "A Place to Call Home",
+    number: "01",
+    category: "RESIDENTIAL",
+    title: "A place to",
+    italic: "belong.",
     location: "London, Ontario",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
-    icon: Home
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400",
+    description: "Thoughtful spaces. A new chapter."
   },
   {
-    type: "Commercial",
-    name: "Room to Grow",
+    number: "02",
+    category: "COMMERCIAL",
+    title: "Room to",
+    italic: "become.",
     location: "Southwestern Ontario",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200",
-    icon: Building2
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400",
+    description: "Spaces for ideas and ambition."
   },
   {
-    type: "Farm & Land",
-    name: "Space Beyond the Ordinary",
+    number: "03",
+    category: "LAND & ACREAGE",
+    title: "Space to",
+    italic: "breathe.",
     location: "Ontario Countryside",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
-    icon: Trees
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400",
+    description: "A different perspective on possibility."
   }
 ];
 
-const process = [
-  ["01", "Understand", "We begin with your priorities, timeline and vision."],
-  ["02", "Explore", "Discover opportunities that align with your goals."],
-  ["03", "Move forward", "Navigate each next step with clarity and confidence."]
+const principles = [
+  {
+    number: "01",
+    title: "Listen first.",
+    description:
+      "Every decision begins with understanding what matters to you. Your priorities shape the direction."
+  },
+  {
+    number: "02",
+    title: "Look closer.",
+    description:
+      "The right opportunity is about more than appearances. Context, detail and perspective matter."
+  },
+  {
+    number: "03",
+    title: "Move with clarity.",
+    description:
+      "A considered process helps you understand the choices ahead and move forward with confidence."
+  }
+];
+
+const faqs = [
+  {
+    question: "I'm thinking about buying. Where do I start?",
+    answer:
+      "Start with a conversation about your priorities, preferred locations and timeline. The next steps can then be shaped around your situation."
+  },
+  {
+    question: "Can I discuss selling my property?",
+    answer:
+      "Yes. A conversation about your property, objectives and expectations is a useful starting point before deciding on a strategy."
+  },
+  {
+    question: "Do you work with commercial and land opportunities?",
+    answer:
+      "This concept presents residential, commercial and land as areas of interest. Specific services and availability should be confirmed directly."
+  }
 ];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFaq, setActiveFaq] = useState(0);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main>
-      <nav className="navbar">
-        <a className="brand" href="#" onClick={closeMenu}>
-          SATYAM<span> PRASHAR.</span>
+    <main className="site-shell">
+
+      {/* NAVIGATION */}
+
+      <header className="navigation">
+        <a className="wordmark" href="#" onClick={closeMenu}>
+          SATYAM<span> PRASHAR</span>
+          <small>REAL ESTATE</small>
         </a>
 
-        <div className="nav-links">
-          <a href="#approach">My Approach</a>
-          <a href="#properties">Property Types</a>
-          <a href="#about">About</a>
-          <a className="nav-cta" href="#contact">
-            Let's Connect <ArrowUpRight size={16} />
+        <nav className={`navigation-links ${menuOpen ? "is-open" : ""}`}>
+          <a href="#perspective" onClick={closeMenu}>Perspective</a>
+          <a href="#properties" onClick={closeMenu}>Explore</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#contact" className="navigation-contact" onClick={closeMenu}>
+            Start a conversation <ArrowUpRight size={15} />
           </a>
-        </div>
+        </nav>
 
         <button
-          className="mobile-contact"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
+          className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
-      </nav>
+      </header>
 
-      {menuOpen && (
-        <div className="mobile-menu">
-          <a href="#approach" onClick={closeMenu}>My Approach</a>
-          <a href="#properties" onClick={closeMenu}>Property Types</a>
-          <a href="#about" onClick={closeMenu}>About Satyam</a>
-          <a href="#contact" onClick={closeMenu}>Let's Connect <ArrowUpRight size={16} /></a>
+      {/* HERO */}
+
+      <section className="hero-editorial">
+        <div className="hero-photo" />
+
+        <div className="hero-topline">
+          <span>INDEPENDENT PERSPECTIVE</span>
+          <span>LONDON · ONTARIO · CANADA</span>
         </div>
-      )}
 
-      <section className="hero">
-        <div className="hero-image"></div>
-
-        <div className="hero-content">
-          <p className="eyebrow">REAL ESTATE · LONDON, ONTARIO</p>
-          <h1>A more considered<br /><em>move.</em></h1>
-
-          <p className="hero-copy">
-            Real estate is more than a transaction. It's about finding the
-            right opportunity, making confident decisions and moving forward
-            with clarity.
+        <div className="hero-main">
+          <p className="hero-kicker">
+            REAL ESTATE, CONSIDERED.
           </p>
 
-          <a href="#properties" className="primary-btn">
-            Explore possibilities <ArrowUpRight size={18} />
-          </a>
+          <h1>
+            Find your
+            <br />
+            own <i>way</i>
+            <br />
+            forward.
+          </h1>
+
+          <div className="hero-description">
+            <span className="small-line" />
+            <p>
+              A more thoughtful approach to finding
+              a place, an opportunity, or a new beginning.
+            </p>
+
+            <a href="#properties" className="round-link" aria-label="Explore properties">
+              <ArrowUpRight size={22} />
+            </a>
+          </div>
         </div>
 
-        <div className="hero-bottom">
-          <span>RESIDENTIAL · COMMERCIAL · FARM</span>
-          <span>01 — 03</span>
+        <div className="hero-bottomline">
+          <span>RESIDENTIAL / COMMERCIAL / LAND</span>
+          <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
-      <section className="intro" id="approach">
-        <p className="eyebrow">A DIFFERENT PERSPECTIVE</p>
-        <h2>Every move has a story.<br /><em>Let's make yours count.</em></h2>
-        <p className="intro-copy">
-          Whether you're buying your first home, exploring a commercial
-          opportunity or considering land, the right guidance makes all
-          the difference.
-        </p>
+      {/* INTRODUCTION */}
+
+      <section className="statement-section" id="perspective">
+        <div className="statement-label">
+          <span>01 — THE PERSPECTIVE</span>
+          <span>A DIFFERENT WAY OF LOOKING</span>
+        </div>
+
+        <div className="statement-content">
+          <p className="section-overline">BEYOND THE TRANSACTION</p>
+
+          <h2>
+            Property is
+            <br />
+            personal. The
+            <br />
+            process should
+            <br />
+            <i>be too.</i>
+          </h2>
+
+          <div className="statement-bottom">
+            <span className="vertical-marker">A MORE HUMAN APPROACH</span>
+
+            <p>
+              A home is never just a set of rooms.
+              A business space is never just an address.
+              Every move carries a reason, a possibility
+              and a future worth thinking about.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section className="property-section" id="properties">
-        <div className="section-heading">
+      {/* PROPERTY COLLECTION */}
+
+      <section className="collection-section" id="properties">
+        <div className="collection-header">
           <div>
-            <p className="eyebrow">EXPLORE YOUR OPTIONS</p>
-            <h2>Find your <em>direction.</em></h2>
+            <p className="section-overline">02 — AREAS OF INTEREST</p>
+            <h2>
+              Different spaces.
+              <br />
+              <i>Different possibilities.</i>
+            </h2>
           </div>
-          <span className="section-number">01 / PROPERTY</span>
+
+          <p className="collection-intro">
+            Explore the kinds of opportunities
+            that could shape your next chapter.
+          </p>
         </div>
 
-        <div className="property-grid">
-          {properties.map((property) => {
-            const Icon = property.icon;
+        <div className="collection-list">
+          {properties.map((property) => (
+            <article className="collection-card" key={property.number}>
+              <div className="collection-meta">
+                <span>{property.number}</span>
+                <span>{property.category}</span>
+              </div>
 
-            return (
-              <article className="property-card" key={property.type}>
-                <div
-                  className="property-image"
-                  style={{ backgroundImage: `url(${property.image})` }}
-                  role="img"
-                  aria-label={`${property.type} property example`}
-                >
-                  <span className="property-type">{property.type}</span>
-                  <span className="image-arrow"><ArrowUpRight /></span>
+              <div className="collection-image-wrap">
+                <img
+                  src={property.image}
+                  alt={`${property.category} illustrative photography`}
+                  loading="lazy"
+                />
+
+                <span className="collection-image-index">
+                  N° {property.number}
+                </span>
+              </div>
+
+              <div className="collection-info">
+                <div>
+                  <h3>
+                    {property.title}
+                    <br />
+                    <i>{property.italic}</i>
+                  </h3>
+
+                  <p className="collection-location">
+                    <MapPin size={13} />
+                    {property.location}
+                  </p>
                 </div>
 
-                <div className="property-info">
-                  <div>
-                    <h3>{property.name}</h3>
-                    <p><MapPin size={14} /> {property.location}</p>
-                  </div>
-                  <Icon size={21} strokeWidth={1.4} />
+                <div className="collection-description">
+                  <p>{property.description}</p>
+                  <span><ArrowUpRight size={19} /></span>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
 
-        <p className="disclaimer">
-          Illustrative imagery and sample property categories. Actual listings
-          and availability should be confirmed.
+        <p className="demo-disclaimer">
+          CONCEPT PRESENTATION · IMAGES ARE ILLUSTRATIVE, NOT ACTIVE PROPERTY LISTINGS.
         </p>
       </section>
 
-      <section className="about-section" id="about">
-        <div className="about-image">
-          <div className="about-image-label">
-            YOUR NEXT CHAPTER STARTS HERE.
+      {/* ABOUT */}
+
+      <section className="about-editorial" id="about">
+        <div className="about-visual">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+            alt="Contemporary architectural interior"
+            loading="lazy"
+          />
+
+          <div className="about-visual-caption">
+            <span>SPACE. LIGHT. PERSPECTIVE.</span>
+            <span>01 / 01</span>
           </div>
         </div>
 
-        <div className="about-content">
-          <p className="eyebrow">GET TO KNOW YOUR REALTOR</p>
-          <h2>Guidance built<br />around <em>you.</em></h2>
+        <div className="about-copy">
+          <p className="section-overline">03 — THE PERSON BEHIND THE PROCESS</p>
 
-          <p>
-            Real estate decisions deserve thoughtful attention. My approach
-            is centred on understanding your goals, exploring the right
-            opportunities and helping you navigate each step with confidence.
-          </p>
+          <h2>
+            Good decisions
+            <br />
+            start with
+            <br />
+            <i>good conversations.</i>
+          </h2>
 
-          <p>
-            From residential properties to commercial spaces and farm land,
-            let's start with what matters most to you.
-          </p>
+          <div className="about-copy-bottom">
+            <p>
+              Buying or selling property is a significant decision.
+              It deserves time, attention and an approach that
+              starts with listening.
+            </p>
 
-          <a href="#contact" className="text-link">
-            Let's talk about your goals <ArrowUpRight size={17} />
-          </a>
+            <p>
+              The aim is simple: understand what you are looking
+              for, explore the possibilities and help make the
+              journey feel more considered.
+            </p>
+
+            <a href="#contact" className="editorial-link">
+              GET TO KNOW THE APPROACH
+              <ArrowUpRight size={17} />
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="services" id="process">
-        <p className="eyebrow">THE PROCESS</p>
-        <h2>Clear steps. <em>Confident moves.</em></h2>
+      {/* PRINCIPLES */}
 
-        <div className="service-grid">
-          {process.map(([number, title, description]) => (
-            <div className="service-item" key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
+      <section className="principles-section">
+        <div className="principles-heading">
+          <p className="section-overline">04 — HOW WE MOVE</p>
+
+          <h2>
+            Thoughtful at
+            <br />
+            <i>every step.</i>
+          </h2>
+        </div>
+
+        <div className="principles-list">
+          {principles.map((item) => (
+            <div className="principle" key={item.number}>
+              <span className="principle-number">{item.number}</span>
+
+              <h3>{item.title}</h3>
+
+              <p>{item.description}</p>
+
+              <ArrowUpRight className="principle-arrow" size={20} />
             </div>
           ))}
         </div>
       </section>
 
-      <section className="contact-section" id="contact">
-        <p className="eyebrow">START A CONVERSATION</p>
-        <h2>Your next move<br />starts with <em>a conversation.</em></h2>
+      {/* FAQ */}
 
-        <p>
-          Have a property in mind or simply exploring your options?
-          Let's connect.
-        </p>
+      <section className="faq-section">
+        <div className="faq-heading">
+          <p className="section-overline">05 — A FEW QUESTIONS</p>
 
-        <a href="#contact-details" className="primary-btn">
-          Get in touch <ArrowUpRight size={18} />
-        </a>
-
-        <div className="contact-details" id="contact-details">
-          <p><Mail size={17} /> Official email to be added</p>
-          <p><Phone size={17} /> Phone number to be added</p>
+          <h2>
+            Before we
+            <br />
+            <i>begin.</i>
+          </h2>
         </div>
 
-        <span className="contact-note">
-          Contact information pending client confirmation.
-        </span>
+        <div className="faq-list">
+          {faqs.map((faq, index) => (
+            <div className="faq-item" key={faq.question}>
+              <button
+                className="faq-question"
+                onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}
+                aria-expanded={activeFaq === index}
+              >
+                <span>{faq.question}</span>
+                {activeFaq === index ? <Minus /> : <Plus />}
+              </button>
+
+              {activeFaq === index && (
+                <p className="faq-answer">{faq.answer}</p>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
-      <footer>
-        <a className="brand footer-brand" href="#">
-          SATYAM<span> PRASHAR.</span>
+      {/* CONTACT */}
+
+      <section className="closing-section" id="contact">
+        <div className="closing-top">
+          <span>06 — THE NEXT CHAPTER</span>
+          <span>LET'S BEGIN WITH A CONVERSATION</span>
+        </div>
+
+        <div className="closing-content">
+          <p className="section-overline">WHEN YOU ARE READY</p>
+
+          <h2>
+            Every move
+            <br />
+            begins
+            <br />
+            <i>somewhere.</i>
+          </h2>
+
+          <p className="closing-description">
+            Whether you have a clear plan or are simply
+            exploring what comes next, start with a conversation.
+          </p>
+
+          <a href="mailto:" className="closing-button">
+            LET'S TALK <ArrowUpRight size={20} />
+          </a>
+
+          <span className="closing-note">
+            DEMO CONTACT LINK — OFFICIAL DETAILS TO BE ADDED AFTER APPROVAL
+          </span>
+        </div>
+
+        <div className="closing-footer">
+          <span>SATYAM PRASHAR</span>
+          <span>REAL ESTATE · ONTARIO</span>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+
+      <footer className="editorial-footer">
+        <a href="#" className="footer-wordmark">
+          SATYAM PRASHAR<span>®</span>
         </a>
 
-        <p>Real estate with a more considered perspective.</p>
+        <p>A considered perspective on real estate.</p>
 
         <div className="footer-bottom">
-          <span>© 2026 SATYAM PRASHAR</span>
-          <span>DESIGNED BY HUZ AIF CREATES</span>
+          <span>© 2026 SATYAM PRASHAR · CONCEPT WEBSITE</span>
+          <span>CREATIVE DIRECTION — HUZ AIF CREATES</span>
+          <a href="#">BACK TO TOP ↑</a>
         </div>
       </footer>
     </main>
