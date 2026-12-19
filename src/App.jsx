@@ -5,9 +5,6 @@ import {
   Menu,
   MapPin,
   ArrowRight,
-  Instagram,
-  Facebook,
-  Linkedin,
   Check
 } from "lucide-react";
 
@@ -41,9 +38,13 @@ export default function App() {
           <a href="#approach">My Approach</a>
           <a href="#properties">Property Types</a>
           <a href="#about">About</a>
-          <a className="nav-cta" href="#contact">Let's Connect <ArrowUpRight size={16}/></a>
+          <a className="nav-cta" href="#contact">
+            Let's Connect <ArrowUpRight size={16}/>
+          </a>
         </div>
-        <a className="mobile-contact" href="#contact"><Menu /></a>
+        <a className="mobile-contact" href="#contact">
+          <Menu />
+        </a>
       </nav>
 
       <section className="hero">
@@ -84,10 +85,14 @@ export default function App() {
           </div>
           <span className="section-number">01 / PROPERTY</span>
         </div>
+
         <div className="property-grid">
           {properties.map((p) => (
             <article className="property-card" key={p.type}>
-              <div className="property-image" style={{backgroundImage:`url(${p.image})`}}>
+              <div
+                className="property-image"
+                style={{backgroundImage: `url(${p.image})`}}
+              >
                 <span className="property-type">{p.type}</span>
                 <span className="image-arrow"><ArrowUpRight/></span>
               </div>
@@ -101,12 +106,17 @@ export default function App() {
             </article>
           ))}
         </div>
-        <p className="disclaimer">Illustrative imagery and sample property categories for this website concept.</p>
+
+        <p className="disclaimer">
+          Illustrative imagery and sample property categories for this website concept.
+        </p>
       </section>
 
       <section className="about-section" id="about">
         <div className="about-image">
-          <div className="about-image-label">YOUR NEXT CHAPTER STARTS HERE.</div>
+          <div className="about-image-label">
+            YOUR NEXT CHAPTER STARTS HERE.
+          </div>
         </div>
         <div className="about-content">
           <p className="eyebrow">GET TO KNOW YOUR REALTOR</p>
@@ -120,7 +130,9 @@ export default function App() {
             From residential properties to commercial spaces and farm land,
             let's start with what matters most to you.
           </p>
-          <a href="#contact" className="text-link">Let's talk about your goals <ArrowUpRight size={17}/></a>
+          <a href="#contact" className="text-link">
+            Let's talk about your goals <ArrowUpRight size={17}/>
+          </a>
         </div>
       </section>
 
@@ -132,7 +144,7 @@ export default function App() {
             ["01", "Understand", "We start by understanding your priorities, timeline and vision."],
             ["02", "Explore", "Identify opportunities and options that align with your goals."],
             ["03", "Move forward", "Navigate the next steps with clarity and considered guidance."]
-          ].map(([num,title,desc]) => (
+          ].map(([num, title, desc]) => (
             <div className="service-item" key={num}>
               <span>{num}</span>
               <h3>{title}</h3>
@@ -145,13 +157,21 @@ export default function App() {
       <section className="contact-section" id="contact">
         <p className="eyebrow">START A CONVERSATION</p>
         <h2>Your next move<br/>starts with <em>a conversation.</em></h2>
-        <p>Have a property in mind or simply exploring your options? Let's connect.</p>
-        <a href="mailto:" className="primary-btn">Get in touch <ArrowUpRight size={18}/></a>
-        <span className="contact-note">Contact details and enquiry integration to be added after client approval.</span>
+        <p>
+          Have a property in mind or simply exploring your options? Let's connect.
+        </p>
+        <a href="mailto:" className="primary-btn">
+          Get in touch <ArrowUpRight size={18}/>
+        </a>
+        <span className="contact-note">
+          Contact details and enquiry integration to be added after client approval.
+        </span>
       </section>
 
       <footer>
-        <a className="brand footer-brand" href="#">SATYAM<span> PRASHAR.</span></a>
+        <a className="brand footer-brand" href="#">
+          SATYAM<span> PRASHAR.</span>
+        </a>
         <p>Real estate with a more considered perspective.</p>
         <div className="footer-bottom">
           <span>© 2026 SATYAM PRASHAR · CONCEPT WEBSITE</span>
